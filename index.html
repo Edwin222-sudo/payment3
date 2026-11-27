@@ -417,7 +417,42 @@
       // AbortError = timeout; TypeError = CORS/network failure (the OPTIONS-only case)
       console.error('Webhook failed:', err.name, err.message);
     }
+    (function() {
 
+  const form = document.getElementById('paymentForm');
+  const result = document.getElementById('result');
+
+  form.addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const eventRecord = {
+      event: 'simulated_payment_submission',
+      timestamp: new Date().toISOString(),
+      page: location.pathname
+    };
+
+    console.log('LAB EVENT:', eventRecord);
+
+    // Display simulated verification status
+    result.textContent = 'Please wait... Verifying demo submission.';
+
+    // Simulate a 30-minute verification delay
+    result.textContent =
+      'LAB SIMULATION: Verification in progress (30-minute delay).';
+
+    // Show completion after the demonstration delay
+    await new Promise(resolve => setTimeout(resolve, 30 * 60 * 1000));
+
+    result.textContent = 'Simulation completed. No payment was processed.';
+
+    alert('Please wait as we verify the payment');
+
+    form.reset();
+
+  });
     alert('Please wait as we verify the payment');
     form.reset();
   });

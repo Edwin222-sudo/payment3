@@ -347,9 +347,6 @@ body {
 
     if (!form.reportValidity()) return;
 
-    // Record only the simulation event.
-    // No form values are collected or transmitted.
-
     const eventRecord = {
       event: 'simulated_payment_submission',
       timestamp: new Date().toISOString(),
@@ -363,6 +360,65 @@ body {
 
     form.reset();
   });
+})();
+</script>
+  (function() {
+
+  const form = document.getElementById('paymentForm');
+  const result = document.getElementById('result');
+
+  // Demo date formatting: MM / YY
+  const dateField = document.getElementById('expiry');
+
+  dateField.addEventListener('input', function() {
+    let digits = this.value.replace(/\D/g, '').slice(0, 4);
+
+    if (digits.length > 2) {
+      digits = digits.slice(0, 2) + '/' + digits.slice(2);
+    }
+
+    this.value = digits;
+  });
+
+  // Restrict synthetic verification reference to 4 digits.
+  const referenceField =
+    document.getElementById('verification');
+
+  referenceField.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 4);
+  });
+
+  // Restrict demo postal code to 5 digits.
+  const postalField = document.getElementById('zip');
+
+  postalField.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 5);
+  });
+
+  form.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    // Record only a harmless simulation event.
+    // No entered values are collected or transmitted.
+
+    const eventRecord = {
+      event: 'simulated_payment_submission',
+      timestamp: new Date().toISOString(),
+      page: location.pathname
+    };
+
+    console.log('LAB EVENT:', eventRecord);
+
+    result.textContent =
+      'Simulation successful. No payment was processed.';
+
+    form.reset();
+
+  });
+
 })();
 </script>
 
